@@ -9,5 +9,37 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-204452-FAA4-ExplicitBernsteinRepresentationOfMatrixGammaRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c8d8eb731771706fcfc79ea6de90cad37bd5b5b28bca4828f1279dafca338610",
+      "source": {
+        "revision": "85bedc21786b46838ef81449fd0e2279e997d20e",
+        "path": "README.md",
+        "sha256": "ec50e3159cb15ea437e076e98982a9bd38d21dceda50b92c9f5dec43ac055c33",
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "arXiv:1911.05883v1, p. 8, Section 6.2, Second open problem and equation (6.2). The parameters come from Theorem 4.1(2) and equation (4.1).",
+        "prior_credit": "The five authors posed the second open problem in the 2019 preprint. The proof of Theorem 4.1 gives the integral for the second logarithmic derivative and the boundary value of the first logarithmic derivative used to derive the proposed representation."
+      },
+      "reading": {
+        "en": {
+          "statement": "Define the gamma ratio from equation (4.1).\n\n$$\nf_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t) =\n\\frac{\\displaystyle\\prod_{i=1}^{m}\\Gamma(1+\\alpha_i t)\\,\n      \\displaystyle\\prod_{j=1}^{n}\\Gamma(1+\\beta_j t)}\n     {\\left(\\displaystyle\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho},\n\\qquad t>0.\n$$\n\nShow that the Bernstein coefficients are $a=b=0$ and that the representing measure on $(0,\\infty)$ is $d\\sigma(s)=K(s)\\,ds$, where\n\n$$\nK(s) = \\sum_{i=1}^{m}\\frac{1}{e^{s/\\alpha_i}-1}\n       +\\sum_{j=1}^{n}\\frac{1}{e^{s/\\beta_j}-1}\n       -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{s/\\lambda_{ij}}-1},\n\\qquad s>0.\n$$\n\nProve that $K(s)\\ge0$ for every $s>0$, that the following integral is finite,\n\n$$\n\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty.\n$$\n\nand that the following identity holds with a convergent integral for every $t>0$.\n\n$$\n\\frac{d}{dt}\\log f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)\n = a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s),\n\\qquad t>0.\n$$",
+          "title": "Explicit Bernstein representation for the logarithmic derivative of a matrix gamma ratio",
+          "value": "The target identifies both Bernstein coefficients and the density of the positive measure for every matrix in the paper's Bernstein case. It also verifies the measure's integrability condition and the derivative identity."
+        },
+        "zh": {
+          "statement": "按式（4.1）定义伽马函数比。\n\n$$\nf_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t) =\n\\frac{\\displaystyle\\prod_{i=1}^{m}\\Gamma(1+\\alpha_i t)\\,\n      \\displaystyle\\prod_{j=1}^{n}\\Gamma(1+\\beta_j t)}\n     {\\left(\\displaystyle\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho},\n\\qquad t>0.\n$$\n\n证明 Bernstein 表示的两个系数为 $a=b=0$，且 $(0,\\infty)$ 上的表示测度为 $d\\sigma(s)=K(s)\\,ds$，其中\n\n$$\nK(s) = \\sum_{i=1}^{m}\\frac{1}{e^{s/\\alpha_i}-1}\n       +\\sum_{j=1}^{n}\\frac{1}{e^{s/\\beta_j}-1}\n       -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{s/\\lambda_{ij}}-1},\n\\qquad s>0.\n$$\n\n证明对每个 $s>0$ 都有 $K(s)\\ge0$，下列积分有限，\n\n$$\n\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty.\n$$\n\n并且对每个 $t>0$，下列积分收敛且等式成立。\n\n$$\n\\frac{d}{dt}\\log f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)\n = a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s),\n\\qquad t>0.\n$$",
+          "title": "矩阵参数伽马函数比的对数导数的显式 Bernstein 表示",
+          "value": "本命题给出论文中 Bernstein 情形下任意允许矩阵的两个表示系数和正测度密度，并检验测度的可积条件及对数导数的表示等式。"
+        }
+      }
+    }
+  }
 }
