@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be positive integers and let $\\lambda$ be a real $m\\times n$ matrix with the following entries and row and column sums.\n\n$$\n\\lambda_{ij}>0\\ (1\\le i\\le m,\\ 1\\le j\\le n),\\qquad\n\\alpha_i=\\sum_{j=1}^{n}\\lambda_{ij},\\qquad\n\\beta_j=\\sum_{i=1}^{m}\\lambda_{ij}.\n$$",
+      "id": "matrix-and-marginals",
+      "lean_fragment": "∀ (m n : ℕ) (lam : Fin m → Fin n → ℝ)\n    (α : Fin m → ℝ) (β : Fin n → ℝ) (ρ : ℝ),\n    0 < m →\n    0 < n →\n    (∀ i j, 0 < lam i j) →\n    (∀ i, α i = Finset.sum Finset.univ (fun j => lam i j)) →\n    (∀ j, β j = Finset.sum Finset.univ (fun i => lam i j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho\\in\\mathbb{R}$ and assume $\\rho=2$, the Bernstein case in Theorem 4.1(2).",
+      "id": "bernstein-parameter",
+      "lean_fragment": "    (α : Fin m → ℝ) (β : Fin n → ℝ) (ρ : ℝ),\n    0 < m →\n    0 < n →\n    (∀ i j, 0 < lam i j) →\n    (∀ i, α i = Finset.sum Finset.univ (fun j => lam i j)) →\n    (∀ j, β j = Finset.sum Finset.univ (fun i => lam i j)) →\n    ρ = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the gamma ratio from equation (4.1).\n\n$$\nf_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t) =\n\\frac{\\displaystyle\\prod_{i=1}^{m}\\Gamma(1+\\alpha_i t)\\,\n      \\displaystyle\\prod_{j=1}^{n}\\Gamma(1+\\beta_j t)}\n     {\\left(\\displaystyle\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho},\n\\qquad t>0.\n$$",
+      "id": "gamma-ratio",
+      "lean_fragment": "    let f : ℝ → ℝ := fun t =>\n      (Finset.prod Finset.univ (fun i => Real.Gamma (1 + α i * t)) *\n        Finset.prod Finset.univ (fun j => Real.Gamma (1 + β j * t))) /\n        Real.rpow\n          (Finset.prod Finset.univ (fun i =>\n            Finset.prod Finset.univ (fun j => Real.Gamma (1 + lam i j * t)))) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the Bernstein coefficients are $a=b=0$ and that the representing measure on $(0,\\infty)$ is $d\\sigma(s)=K(s)\\,ds$, where",
+      "id": "coefficients",
+      "lean_fragment": "    let a : ℝ := 0\n    let b : ℝ := 0\n    0 ≤ a ∧ 0 ≤ b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the Bernstein coefficients are $a=b=0$ and that the representing measure on $(0,\\infty)$ is $d\\sigma(s)=K(s)\\,ds$, where\n\n$$\nK(s) = \\sum_{i=1}^{m}\\frac{1}{e^{s/\\alpha_i}-1}\n       +\\sum_{j=1}^{n}\\frac{1}{e^{s/\\beta_j}-1}\n       -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{s/\\lambda_{ij}}-1},\n\\qquad s>0.\n$$",
+      "id": "density-and-support",
+      "lean_fragment": "    let expKernel : ℝ → ℝ → ℝ := fun c s => 1 / (Real.exp (s / c) - 1)\n    let density : ℝ → ℝ := fun s =>\n      Finset.sum Finset.univ (fun i => expKernel (α i) s) +\n        Finset.sum Finset.univ (fun j => expKernel (β j) s) -\n        ρ * Finset.sum Finset.univ (fun i =>\n          Finset.sum Finset.univ (fun j => expKernel (lam i j) s))\n    let σ : MeasureTheory.Measure ℝ :=\n      (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ))).withDensity\n        (fun s => ENNReal.ofReal (density s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $K(s)\\ge0$ for every $s>0$, that the following integral is finite,\n\n$$\n\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty.\n$$",
+      "id": "density-nonnegative",
+      "lean_fragment": "      (∀ s : ℝ, 0 < s → 0 ≤ density s) ∧\n      MeasureTheory.Integrable (fun s : ℝ => min 1 s) σ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $K(s)\\ge0$ for every $s>0$, that the following integral is finite,\n\n$$\n\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty.\n$$",
+      "id": "weighted-integrability",
+      "lean_fragment": "    let σ : MeasureTheory.Measure ℝ :=\n      (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ))).withDensity\n        (fun s => ENNReal.ofReal (density s))\n    let a : ℝ := 0\n    let b : ℝ := 0\n    0 ≤ a ∧ 0 ≤ b ∧\n      (∀ s : ℝ, 0 < s → 0 ≤ density s) ∧\n      MeasureTheory.Integrable (fun s : ℝ => min 1 s) σ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that the following identity holds with a convergent integral for every $t>0$.\n\n$$\n\\frac{d}{dt}\\log f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)\n = a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s),\n\\qquad t>0.\n$$",
+      "id": "first-derivative-identity",
+      "lean_fragment": "      (∀ t : ℝ, 0 < t →\n        let integrand : ℝ → ℝ := fun s => 1 - Real.exp (-(t * s))\n        MeasureTheory.Integrable integrand σ ∧\n          HasDerivAt (fun u => Real.log (f u))\n            (a + b * t + MeasureTheory.integral σ integrand) t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85bedc21786b46838ef81449fd0e2279e997d20e",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies two zero coefficients and the density of the representing measure using the row totals, column totals, and entries. It requires pointwise nonnegativity, weighted integrability, and the first logarithmic derivative identity with an integrable kernel.",
+      "credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo posed the second open problem in their November 2019 preprint. Their proof supplies the exponential matrix inequality, the integral for the second logarithmic derivative, and the right limit at zero of the first logarithmic derivative.",
+      "motivation": "The authors established the Bernstein property for the logarithmic derivative at exponent two and asked for the actual coefficients and the measure in the representation.",
+      "statement": "Define the gamma ratio from equation (4.1).\n\n$$\nf_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t) =\n\\frac{\\displaystyle\\prod_{i=1}^{m}\\Gamma(1+\\alpha_i t)\\,\n      \\displaystyle\\prod_{j=1}^{n}\\Gamma(1+\\beta_j t)}\n     {\\left(\\displaystyle\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho},\n\\qquad t>0.\n$$\n\nShow that the Bernstein coefficients are $a=b=0$ and that the representing measure on $(0,\\infty)$ is $d\\sigma(s)=K(s)\\,ds$, where\n\n$$\nK(s) = \\sum_{i=1}^{m}\\frac{1}{e^{s/\\alpha_i}-1}\n       +\\sum_{j=1}^{n}\\frac{1}{e^{s/\\beta_j}-1}\n       -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{s/\\lambda_{ij}}-1},\n\\qquad s>0.\n$$\n\nProve that $K(s)\\ge0$ for every $s>0$, that the following integral is finite,\n\n$$\n\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty.\n$$\n\nand that the following identity holds with a convergent integral for every $t>0$.\n\n$$\n\\frac{d}{dt}\\log f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)\n = a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s),\n\\qquad t>0.\n$$",
+      "title": "Explicit Bernstein representation for the logarithmic derivative of a matrix gamma ratio"
+    },
+    "zh": {
+      "contribution": "此命题给出两个零系数，并用行和、列和与矩阵元的指数核写出表示测度的密度。证明义务包括逐点非负性、测度的加权可积性、表示积分的收敛以及一阶对数导数等式。",
+      "credit": "Feng Qi、Wen-Hui Li、Shu-Bin Yu、Xin-Yu Du 和 Bai-Ni Guo 在二零一九年十一月发表的预印本中提出第二个开放问题。他们给出了指数矩阵不等式、对数的二阶导数积分式和对数的一阶导数在零处的右极限。",
+      "motivation": "原作者在指数等于二时证明了伽马函数比的对数导数具有 Bernstein 性质，并进一步追问表示式的两个系数和表示测度的具体形式。",
+      "statement": "按式（4.1）定义伽马函数比。\n\n$$\nf_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t) =\n\\frac{\\displaystyle\\prod_{i=1}^{m}\\Gamma(1+\\alpha_i t)\\,\n      \\displaystyle\\prod_{j=1}^{n}\\Gamma(1+\\beta_j t)}\n     {\\left(\\displaystyle\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho},\n\\qquad t>0.\n$$\n\n证明 Bernstein 表示的两个系数为 $a=b=0$，且 $(0,\\infty)$ 上的表示测度为 $d\\sigma(s)=K(s)\\,ds$，其中\n\n$$\nK(s) = \\sum_{i=1}^{m}\\frac{1}{e^{s/\\alpha_i}-1}\n       +\\sum_{j=1}^{n}\\frac{1}{e^{s/\\beta_j}-1}\n       -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{s/\\lambda_{ij}}-1},\n\\qquad s>0.\n$$\n\n证明对每个 $s>0$ 都有 $K(s)\\ge0$，下列积分有限，\n\n$$\n\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty.\n$$\n\n并且对每个 $t>0$，下列积分收敛且等式成立。\n\n$$\n\\frac{d}{dt}\\log f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)\n = a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s),\n\\qquad t>0.\n$$",
+      "title": "矩阵参数伽马函数比的对数导数的显式 Bernstein 表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-204452-FAA4-ExplicitBernsteinRepresentationOfMatrixGammaRatio",
+  "review_scope": {
+    "boundary_cases": "Zero dimensions are excluded by positive size. Singleton dimensions are included. The one by one case gives a constant gamma ratio and a zero density.",
+    "correspondence": {
+      "conclusion": "The Lean proposition checks the two fixed zero coefficients, nonnegative density and its measure, weighted integrability, and the stated derivative identity with an integrable representation kernel at every positive argument.",
+      "correspondence": "The frozen manuscript specifies the requested data explicitly. The Lean target verifies those exact data using the gamma ratio and the corresponding integrals with respect to the restricted measure.",
+      "definitions": "The gamma quotient, row and column sums, density on the positive real axis, two coefficients, and representation integrand have direct Lean definitions.",
+      "hypotheses": "The paper uses positive finite matrix dimensions and strictly positive real entries. Its Bernstein property uses the case where the real exponent is two.",
+      "reviewer": "site-review-4JcrissjVHCoJQf2PZkLAdaKgHPBPT_r3wYGxFZqFAg",
+      "scope": "The source is Section Six point Two of the 2019 preprint by Qi, Li, Yu, Du and Guo. The first logarithmic derivative uses the Bernstein case of their Theorem Four point One.",
+      "source_statement": "In the second open problem on page eight of the November 2019 preprint, the five authors ask for the Bernstein coefficients and a closed form for the measure of the first logarithmic derivative."
+    },
+    "dependencies": "Equation Four point One defines the gamma ratio. Theorem Three point One supplies the density sign, and the proof of Theorem Four point One supplies the related integral and boundary value.",
+    "domains": "Finite positive natural dimensions index a matrix of positive real entries and its marginal totals. The derivative and measure arguments vary over the strictly positive real numbers.",
+    "nonvacuity": "A one by one matrix with unit entry, both totals set to one, and exponent two satisfies all input assumptions. The positive real axis contains one.",
+    "preparer": "site-publication-85bedc21786b46838ef81449fd0e2279e997d20e",
+    "reviewer": "site-review-4JcrissjVHCoJQf2PZkLAdaKgHPBPT_r3wYGxFZqFAg",
+    "source_sha256": "ec50e3159cb15ea437e076e98982a9bd38d21dceda50b92c9f5dec43ac055c33",
+    "target_digest": "c8d8eb731771706fcfc79ea6de90cad37bd5b5b28bca4828f1279dafca338610"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Wen-Hui Li",
+      "Shu-Bin Yu",
+      "Xin-Yu Du",
+      "Bai-Ni Guo"
+    ],
+    "locator": "arXiv:1911.05883v1, p. 8, Section 6.2, Second open problem and equation (6.2). The parameters come from Theorem 4.1(2) and equation (4.1).",
+    "path": "README.md",
+    "prior_credit": "The five authors posed the second open problem in the 2019 preprint. The proof of Theorem 4.1 gives the integral for the second logarithmic derivative and the boundary value of the first logarithmic derivative used to derive the proposed representation.",
+    "revision": "85bedc21786b46838ef81449fd0e2279e997d20e",
+    "sha256": "ec50e3159cb15ea437e076e98982a9bd38d21dceda50b92c9f5dec43ac055c33"
+  },
+  "source_digest": "ec50e3159cb15ea437e076e98982a9bd38d21dceda50b92c9f5dec43ac055c33",
+  "sources": {
+    "README.md": {
+      "sha256": "ec50e3159cb15ea437e076e98982a9bd38d21dceda50b92c9f5dec43ac055c33"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (m n : ℕ) (lam : Fin m → Fin n → ℝ)\n    (α : Fin m → ℝ) (β : Fin n → ℝ) (ρ : ℝ),\n    0 < m →\n    0 < n →\n    (∀ i j, 0 < lam i j) →\n    (∀ i, α i = Finset.sum Finset.univ (fun j => lam i j)) →\n    (∀ j, β j = Finset.sum Finset.univ (fun i => lam i j)) →\n    ρ = 2 →\n    let f : ℝ → ℝ := fun t =>\n      (Finset.prod Finset.univ (fun i => Real.Gamma (1 + α i * t)) *\n        Finset.prod Finset.univ (fun j => Real.Gamma (1 + β j * t))) /\n        Real.rpow\n          (Finset.prod Finset.univ (fun i =>\n            Finset.prod Finset.univ (fun j => Real.Gamma (1 + lam i j * t)))) ρ\n    let expKernel : ℝ → ℝ → ℝ := fun c s => 1 / (Real.exp (s / c) - 1)\n    let density : ℝ → ℝ := fun s =>\n      Finset.sum Finset.univ (fun i => expKernel (α i) s) +\n        Finset.sum Finset.univ (fun j => expKernel (β j) s) -\n        ρ * Finset.sum Finset.univ (fun i =>\n          Finset.sum Finset.univ (fun j => expKernel (lam i j) s))\n    let σ : MeasureTheory.Measure ℝ :=\n      (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ))).withDensity\n        (fun s => ENNReal.ofReal (density s))\n    let a : ℝ := 0\n    let b : ℝ := 0\n    0 ≤ a ∧ 0 ≤ b ∧\n      (∀ s : ℝ, 0 < s → 0 ≤ density s) ∧\n      MeasureTheory.Integrable (fun s : ℝ => min 1 s) σ ∧\n      (∀ t : ℝ, 0 < t →\n        let integrand : ℝ → ℝ := fun s => 1 - Real.exp (-(t * s))\n        MeasureTheory.Integrable integrand σ ∧\n          HasDerivAt (fun u => Real.log (f u))\n            (a + b * t + MeasureTheory.integral σ integrand) t)\n)\n",
+    "state": "preparing",
+    "target_digest": "c8d8eb731771706fcfc79ea6de90cad37bd5b5b28bca4828f1279dafca338610"
+  },
+  "target_id": "proposition"
+}
