@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singleton dimensions are allowed. A row or column total is positive because it has at least one positive summand.",
+      "clause": "matrix-and-marginals",
+      "conclusion": "The representation applies to arbitrary admissible rectangular matrices and uses the row and column totals of the same matrix.",
+      "definitions": "The functions on the two finite index types give the row totals and column totals. Each sum runs over the opposite index.",
+      "dependencies": "Finite products and sums over the universal sets of the two finite index types implement the paper indices.",
+      "hypotheses": "The dimensions are strictly positive natural numbers and every entry is a strictly positive real number. Each stated total must equal its specified sum.",
+      "nonvacuity": "A one by one matrix with unit entry and both totals equal to one satisfies these hypotheses.",
+      "quantifiers": "Both dimensions and the matrix are universal. The entry test covers every ordered row and column index.",
+      "scope_and_credit": "These are the matrix and marginal conventions of equation four point one in the preprint by Qi, Li, Yu, Du and Guo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes the endpoint of the range in part one of Theorem Four point One, which concerns a second derivative.",
+      "clause": "bernstein-parameter",
+      "conclusion": "Every admissible choice of matrix at exponent two is covered by the same statement of the representation.",
+      "definitions": "This parameter is the exponent of the full entry product in the gamma ratio and weights the entry kernel sum.",
+      "dependencies": "The parameter restriction follows from the scope of Theorem Four point One, part two, cited by the second open problem.",
+      "hypotheses": "Part two of Theorem Four point One fixes the real exponent to two for the Bernstein conclusion invoked in Section Six point Two.",
+      "nonvacuity": "The real parameter can be chosen to be exactly two for every positive matrix supplied to the target.",
+      "quantifiers": "The universally bound real parameter must satisfy the equality to two before any representation conclusion is asserted.",
+      "scope_and_credit": "The 2019 preprint supplies the restriction. Section Six point One uses the separate second derivative conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a positive evaluation point the gamma factors are positive, so the logarithm and ratio agree with their ordinary real meanings in a neighborhood.",
+      "clause": "gamma-ratio",
+      "conclusion": "The function appearing inside the logarithm is exactly the gamma ratio in equation four point one.",
+      "definitions": "Its numerator is the product of the two marginal gamma products. Its denominator is the entire entry gamma product raised to the real exponent.",
+      "dependencies": "Real.Gamma and Real.rpow express the real gamma function and real power of the positive denominator base.",
+      "hypotheses": "For every positive argument the positive entries and positive totals make all gamma arguments strictly greater than one.",
+      "nonvacuity": "For a one by one matrix at exponent two the two marginal factors cancel the squared entry factor and the ratio equals one.",
+      "quantifiers": "The function is defined for the chosen matrix and parameter. Its first logarithmic derivative is asserted at every positive real argument.",
+      "scope_and_credit": "The ratio is defined by Qi, Li, Yu, Du and Guo in equation four point one. Section Six point Two asks for its first logarithmic derivative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient of the constant term agrees with the right limit of the first logarithmic derivative at zero cited on page four.",
+      "clause": "coefficients",
+      "conclusion": "The target supplies the specific values of both coefficients and expressly requires their nonnegativity.",
+      "definitions": "The constant term is the first named real value and the coefficient of the linear term is the second named real value.",
+      "dependencies": "The representation uses the two bound values directly in the slope expression of the derivative predicate.",
+      "hypotheses": "The fixed exponent is two throughout the statement that uses these two coefficients.",
+      "nonvacuity": "The same two zeros are meaningful for the admissible singleton case, where the derivative and the measure both vanish.",
+      "quantifiers": "Both coefficients are fixed independently of the matrix and the positive argument, with two explicit real zero values.",
+      "scope_and_credit": "The second open problem asks for the values of both coefficients. The explicit choices are the proposed answer in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point zero is outside the restricted base measure, so the value of the total real expression there is immaterial.",
+      "clause": "density-and-support",
+      "conclusion": "Restricted Lebesgue measure with this density realizes the displayed positive-half-line measure and assigns zero mass to its complement.",
+      "definitions": "Each term is the reciprocal of an exponential minus one. The row and column sums are added and the entry sum is subtracted after multiplication by the exponent.",
+      "dependencies": "The target uses Lebesgue volume restricted to the open positive half-line, with the nonnegative extended real image of the density.",
+      "hypotheses": "Entry and marginal parameters are strictly positive, so the denominator of every term is strictly positive for positive measure arguments.",
+      "nonvacuity": "The kernel is defined on the entire positive interval for every admissible matrix and is measurable there by continuity.",
+      "quantifiers": "For each allowed matrix the displayed density is evaluated on positive real measure arguments and determines one measure.",
+      "scope_and_credit": "The proposed closed density uses the bracket of the last second derivative integral on page four of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The density can vanish identically for a one by one matrix, so the weak inequality is needed at that boundary case.",
+      "clause": "density-nonnegative",
+      "conclusion": "The target asserts the exact weak inequality needed to interpret the real density as a nonnegative measure density.",
+      "definitions": "The density is the marginal kernel sum minus twice the entry kernel sum in this parameter case.",
+      "dependencies": "Theorem Three point One provides the sign inequality when the row and column totals and measure argument are substituted.",
+      "hypotheses": "The positivity assumptions on the matrix and measure argument put the terms in the domain of inequality three point one.",
+      "nonvacuity": "The domain is nonempty, since measure argument one is positive for every admissible matrix.",
+      "quantifiers": "The sign assertion holds pointwise for every real measure argument satisfying strict positivity.",
+      "scope_and_credit": "The nonnegative density obligation uses the same exponential inequality proved by the five preprint authors on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum weight is the measure argument between zero and one and equals one above one.",
+      "clause": "weighted-integrability",
+      "conclusion": "The target requires this weight to be integrable against the explicit measure, giving the finiteness condition of the second question.",
+      "definitions": "The weight is the smaller of one and the measure argument. On the support it is nonnegative, so finite absolute integral is the same finiteness requirement.",
+      "dependencies": "Mathlib Integrable expresses absolute integrability with measurability, which the minimum of the continuous functions has.",
+      "hypotheses": "The base measure is restricted to positive arguments, and on that domain the explicit kernel sum has the stated nonnegative sign.",
+      "nonvacuity": "When the chosen positive matrix is a singleton the measure is zero and weighted integrability still holds.",
+      "quantifiers": "Weighted integrability is required for the particular explicit measure assigned to each admissible matrix.",
+      "scope_and_credit": "The weight and its finiteness are explicitly required after the second open problem representation on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is asserted only at positive arguments, and the measure integrates only over strictly positive measure arguments.",
+      "clause": "first-derivative-identity",
+      "conclusion": "The derivative of the logarithm equals the constant term plus the linear term plus the convergent integral against that measure.",
+      "definitions": "The integrand is one minus the exponential of the negative product of the evaluation point and the measure argument.",
+      "dependencies": "Mathlib Integrable prevents the total integral operation from yielding an identity with a default value for a divergent integral, and HasDerivAt specifies the actual derivative.",
+      "hypotheses": "The measure is the fixed explicit density measure for the matrix, and the evaluation point is strictly positive.",
+      "nonvacuity": "Positive choices of both variables exist, and the singleton case gives a zero derivative and zero integral.",
+      "quantifiers": "At every strictly positive real evaluation point the target requires both the integral and the first logarithmic derivative identity.",
+      "scope_and_credit": "This is the equation following the second open question on page eight. The page four integral concerns its derivative with respect to the evaluation point.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43d67cf27715ac4fd590a8e444747ce39ad07984e9eee1544a41076d9515e667",
+  "repository": "lean4human/L4H-20261213-204452-FAA4-ExplicitBernsteinRepresentationOfMatrixGammaRatio",
+  "reviewer_operation": "site-review-4JcrissjVHCoJQf2PZkLAdaKgHPBPT_r3wYGxFZqFAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page eight asks for the values of both Bernstein coefficients and a closed expression for the representing measure, subject to the stated weighted integrability. The target checks explicit zeros, the concrete measure and nonnegative density, weighted integrability, and an integrable first logarithmic derivative formula for all positive arguments. The positive matrix and marginal conventions come from equation four point one, and part two of its theorem fixes the exponent to two. The separately numbered questions concern the Laplace transform of the second derivative and the sharpness of the exponential inequality.",
+  "source_digest": "ec50e3159cb15ea437e076e98982a9bd38d21dceda50b92c9f5dec43ac055c33",
+  "target_id": "proposition"
+}
